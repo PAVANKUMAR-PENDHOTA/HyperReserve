@@ -1,0 +1,11 @@
+const express = require('express');
+const auth = require('../middlewares/auth');
+const asyncHandler = require('../utils/asyncHandler');
+const controller = require('../controllers/paymentController');
+const router = express.Router();
+router.use(auth);
+router.post('/reservations/:reservationId/intent', asyncHandler(controller.createIntent));
+router.post('/razorpay/verify', asyncHandler(controller.verifyRazorpay));
+router.get('/:paymentId', asyncHandler(controller.status));
+router.post('/:paymentId/mock-complete', asyncHandler(controller.mockComplete));
+module.exports = router;

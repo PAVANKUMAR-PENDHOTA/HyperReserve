@@ -1,0 +1,5 @@
+// lOGIN AS ADMIN
+
+$login = Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/auth/login -ContentType "application/json" -Body (@{ email="admin@hyperreserve.local"; password="admin@hyperreserve" } | ConvertTo-Json)
+$adminToken = $login.data.token
+$headers = @{ Authorization = "Bearer $adminToken" }
